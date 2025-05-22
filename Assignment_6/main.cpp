@@ -3,6 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/cppFiles/main.cc to edit this template
  */
 
+/* 
+ * File:   main.cpp
+ * Author: miguelbelarmino
+ *
+ * Created on May 21, 2025, 07:08 PM
+ * Purpose: Menu Assignment 4
+ */
+
 //System Libraries
 #include <iostream>  //Input/Output Library
 #include <cstdlib>   //Srand
