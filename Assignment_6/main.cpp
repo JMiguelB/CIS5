@@ -1,0 +1,348 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/cppFiles/main.cc to edit this template
+ */
+
+//System Libraries
+#include <iostream>  //Input/Output Library
+#include <cstdlib>   //Srand
+#include <ctime>     //Time to set random number seed
+#include <cmath>     //Math Library
+#include <iomanip>   //Format Library
+using namespace std;
+
+//User Libraries
+
+//Global Constants Only!
+const int COLS=6;
+//Function Prototypes
+void Menu();
+int  getN();
+void def(int);
+void problem1();
+void problem2();
+void problem3();
+void problem4();
+void problem5();
+void problem6();
+void problem7();
+void problem8();
+void fillTbl1(int [][COLS],int);
+void prntTbl1(const int [][COLS],int);
+void fillTbl2(int [][COLS],int);
+void prntTbl2(const int [][COLS],int);
+void  init3(int [],int);//Initialize the array
+void  print(int [],int,int);//Print the array
+void  revrse(int [],int);;//Reverse the array
+void  init4(float [],int);//Initialize the array
+float avgX(float [],int);//Calculate the Average
+float stdX(float [],int);//Calculate the standard deviation
+void print5(const string &);
+void read(const char [],string &);
+int  compare(const string &,const string &,string &);
+void fillAry6(int [],int);
+bool linSrch(int [],int,int,int&);
+//Execution Begins Here!
+int main(int argc, char** argv) {
+    //Set a Random number seed here.
+    
+    //Declare Main variables here.
+    int inN;
+    
+    //Loop on each problem
+    
+    do{
+        Menu();
+        inN=getN();
+        switch(inN){
+            case 1:    problem1();break;
+            case 2:    problem2();break;
+            case 3:    problem3();break;
+            case 4:    problem4();break;
+            case 5:    problem5();break;
+            case 6:    problem6();break;
+            case 7:    problem7();break;
+            case 8:    problem8();break;
+            default:   def(inN);
+	}
+    }while(inN >= 1 && inN <= 8); // Exit loop when input is not 1-9
+    //Exit Stage Right Here!
+    return 0;
+}
+
+void Menu(){
+    cout<<endl;
+    cout<<"Type 1 to execute Problem 1"<<endl;
+    cout<<"Type 2 to execute Problem 2"<<endl;
+    cout<<"Type 3 to execute Problem 3"<<endl;
+    cout<<"Type 4 to execute Problem 4"<<endl;
+    cout<<"Type 5 to execute Problem 5"<<endl;
+    cout<<"Type 6 to execute Problem 6"<<endl;
+    cout<<"Type 7 to execute Problem 7"<<endl;
+    cout<<"Type 8 to execute Problem 8"<<endl;
+    cout<<"Type anything else to exit."<<endl<<endl;
+}
+
+int  getN(){
+    int inN;
+    cin>>inN;
+    return inN;
+}
+
+void def(int inN){
+    cout<<endl<<"Typing "<<inN<<" exits the program."<<endl;
+}
+
+void problem1(){
+    //Declare Variables
+    const int ROWS=6;
+    int tablSum[ROWS][COLS];
+    
+    //Initialize or input i.e. set variable values
+    fillTbl1(tablSum,ROWS);
+    
+    //Display the outputs
+    prntTbl1(tablSum,ROWS);
+}
+
+void problem2(){
+    //Declare Variables
+    const int ROWS=6;
+    int tblProd[ROWS][COLS];
+    
+    //Initialize or input i.e. set variable values
+    fillTbl2(tblProd,ROWS);
+    
+    //Display the outputs
+    prntTbl2(tblProd,ROWS);
+}
+
+void problem3(){
+    //Set the random number seed
+    srand(static_cast<unsigned>(time(0)));
+    
+    //Declare Variables
+    const int SIZE=50;
+    int test[SIZE];
+    
+    //Initialize or input i.e. set variable values
+    init3(test,SIZE);
+    
+    //Display the outputs
+    
+    //Reverse the Values
+    revrse(test,SIZE);
+    
+    //Display the outputs
+    print(test,SIZE,10);
+}
+
+void problem4(){
+    //Set the random number seed
+    srand(static_cast<unsigned>(time(0)));
+    
+    //Declare Variables
+    const int SIZE=20;
+    float test[SIZE];
+    
+    //Initialize or input i.e. set variable values
+    init4(test,SIZE);
+    
+    //Display the outputs
+    //print(test,SIZE,5);
+    cout<<fixed<<setprecision(7);
+    cout<<"The average            = "<<avgX(test,SIZE)<<endl;
+    cout<<"The standard deviation = "<<stdX(test,SIZE)<<endl;
+}
+
+void problem5(){
+    //Set the random number seed
+    
+    //Declare Variables
+    string key,answers,score;
+    char fileKey[]="key.dat",fileAns[]="answer.dat";
+    float pRight;
+    
+    //Initialize or input i.e. set variable values
+    read(fileKey,key);
+    read(fileAns,answers);
+    
+    //Score the exam
+    pRight=compare(key,answers,score);
+    
+    //Display the outputs
+    //cout<<"Key     ";print(key);
+   // cout<<"Answers ";print(answers);
+    cout<<"C/W     ";print5(score);
+    cout<<"Percentage Correct = "<<pRight/score.size()*100<<"%"<<endl;
+    
+}
+
+void problem6(){
+     //Set the random number seed
+    srand(static_cast<unsigned int>(time(0)));
+    
+    //Declare Variables
+    const int SIZE=100;
+    int array[SIZE];
+    int indx,val;
+    
+    //Initialize or input i.e. set variable values
+    val=50;
+    fillAry6(array,SIZE);
+    
+    //Display the outputs
+    //prntAry(array,SIZE,10);
+    if(linSrch(array,SIZE,val,indx))
+        cout<<val<<" was found at indx = "<<indx<<endl;
+}
+
+void problem7(){
+    
+}
+
+void problem8(){
+    
+}
+
+void fillTbl1(int table[][COLS],int rows){
+    for (int dice1=1;dice1<=6;dice1++){
+         for (int dice2=1;dice2<=6;dice2++){
+             table[dice1-1][dice2-1]=dice1+dice2;
+         }
+    }
+}
+
+void prntTbl1(const int table[][COLS],int rows){
+    cout<<"Think of this as the Sum of Dice Table"<<endl;
+    cout<<"           C o l u m n s"<<endl;
+    cout<<"     |   1   2   3   4   5   6"<<endl;
+    cout<<"----------------------------------"<<endl;
+    
+    char row_hdr[]=" ROWS ";
+    
+    for (int i=0;i<6;i++){
+        cout<<row_hdr[i]<<"  "<<i+1<<" |";
+         for (int j=0;j<6;j++){
+             cout<<setw(4)<<table[i][j];
+         }
+         cout<<endl;
+    }
+}
+
+void fillTbl2(int table[][COLS],int rows){
+    for (int dice1=1;dice1<=6;dice1++){
+         for (int dice2=1;dice2<=6;dice2++){
+             table[dice1-1][dice2-1]=dice1*dice2;
+         }
+    }
+}
+
+void prntTbl2(const int table[][COLS],int rows){
+    cout<<"Think of this as a Product/Muliplication Table"<<endl;
+    cout<<"           C o l u m n s"<<endl;
+    cout<<"     |   1   2   3   4   5   6"<<endl;
+    cout<<"----------------------------------"<<endl;
+    
+    char row_hdr[]=" ROWS ";
+    
+    for (int i=0;i<6;i++){
+        cout<<row_hdr[i]<<"  "<<i+1<<" |";
+         for (int j=0;j<6;j++){
+             cout<<setw(4)<<table[i][j];
+         }
+         cout<<endl;
+    }
+}
+
+void  init3(int a[],int size){//Initialize the array
+    for(int i=0;i<size;i++)
+    cin>>a[i];
+}
+void  print(int a[],int size,int numpRow){ //Print the array
+    int count=0;
+    for(int i=0; i<size; i++){
+        cout<<setw(2)<<a[i]<<" ";
+        count++;
+        if(count==numpRow){
+            cout<<endl;
+            count=0;
+        }
+    }
+}
+void  revrse(int a[],int size){//Reverse the array
+    for(int i=0; i<size/2;i++){
+        int temp = a[size-1-i];
+        a[size-1-i] = a[i];
+        a[i]= temp;
+    }
+}
+
+void  init4(float a[],int n) {
+    for(int i=0;i<n;i++)
+        cin>>a[i];
+}
+
+float avgX(float a[],int n) {
+    float sum=0;
+    for(int i=0; i<n;i++)
+        sum+=a[i];
+        
+    return sum/n;
+}
+
+float stdX(float a[],int n) {
+    float mean=avgX(a,n);
+    float sum=0; //calc sum of squares
+    for(int i=0; i<n;i++)
+        sum+=(a[i] - mean) *(a[i] - mean);
+    return sqrt(sum/(n-1));
+}
+
+void print5(const string &content) {
+    for( int i=0; i<content.size(); i++)
+    cout<<content[i]<<' ';
+    cout<<endl;
+}
+
+void read(const char fname[],string &content){
+    char c;
+    string s;
+    cin>>s; //"Input answers"
+    content="";
+    for(int i=0; i<20; i++) {
+        cin>>c;
+        content += c;
+    }
+}
+
+int  compare(const string &key,const string &answers,string &testOut) {
+    int pRight=0;
+    testOut="";
+    for(int i=0; i<20; i++){
+        if(key[i]==answers[i]){
+            testOut +="C"; //Correct answer
+            pRight++;
+        }else{
+            testOut+="W"; //wrong answers
+        }
+    }
+    return pRight;
+}
+
+void fillAry6(int a[],int n) {
+    for (int i=0;i<n;i++){
+        cin>>a[i];  //input values into array
+    }
+}
+
+bool linSrch(int a[],int n,int val,int &index) {
+    for (int i=0;i<n;i++){
+        if(a[i]==val) {
+            index=i;
+            return true;
+        }
+    }
+    return false;
+}
+
