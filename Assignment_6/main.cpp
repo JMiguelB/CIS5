@@ -255,10 +255,10 @@ void problem8(){
 
 }
 
-void fillTbl1(int table[][COLS],int rows){
+void fillTbl1(int table[][COLS],int rows){ //Fill the table with the sums of two dice
     for (int dice1=1;dice1<=6;dice1++){
          for (int dice2=1;dice2<=6;dice2++){
-             table[dice1-1][dice2-1]=dice1+dice2;
+             table[dice1-1][dice2-1]=dice1+dice2; //Store sum
          }
     }
 }
@@ -271,16 +271,16 @@ void prntTbl1(const int table[][COLS],int rows){
     
     char row_hdr[]=" ROWS ";
     
-    for (int i=0;i<6;i++){
+    for (int i=0;i<6;i++){    
         cout<<row_hdr[i]<<"  "<<i+1<<" |";
          for (int j=0;j<6;j++){
-             cout<<setw(4)<<table[i][j];
+             cout<<setw(4)<<table[i][j];  //Print each sum
          }
          cout<<endl;
     }
 }
 
-void fillTbl2(int table[][COLS],int rows){
+void fillTbl2(int table[][COLS],int rows){  //Fill the table with the product of two dice
     for (int dice1=1;dice1<=6;dice1++){
          for (int dice2=1;dice2<=6;dice2++){
              table[dice1-1][dice2-1]=dice1*dice2;
@@ -288,7 +288,7 @@ void fillTbl2(int table[][COLS],int rows){
     }
 }
 
-void prntTbl2(const int table[][COLS],int rows){
+void prntTbl2(const int table[][COLS],int rows){  //Print the product/multiplication table of two dice
     cout<<"Think of this as a Product/Muliplication Table"<<endl;
     cout<<"           C o l u m n s"<<endl;
     cout<<"     |   1   2   3   4   5   6"<<endl;
@@ -299,7 +299,7 @@ void prntTbl2(const int table[][COLS],int rows){
     for (int i=0;i<6;i++){
         cout<<row_hdr[i]<<"  "<<i+1<<" |";
          for (int j=0;j<6;j++){
-             cout<<setw(4)<<table[i][j];
+             cout<<setw(4)<<table[i][j];//Print each product
          }
          cout<<endl;
     }
@@ -309,7 +309,7 @@ void  init3(int a[],int size){//Initialize the array
     for(int i=0;i<size;i++)
     cin>>a[i];
 }
-void  print(int a[],int size,int numpRow){ //Print the array
+void  print(int a[],int size,int numpRow){ //Print the array in rows with a specified number per line
     int count=0;
     for(int i=0; i<size; i++){
         cout<<setw(2)<<a[i]<<" ";
@@ -328,12 +328,12 @@ void  revrse(int a[],int size){//Reverse the array
     }
 }
 
-void  init4(float a[],int n) {
+void  init4(float a[],int n) {  //Read float values into array
     for(int i=0;i<n;i++)
         cin>>a[i];
 }
 
-float avgX(float a[],int n) {
+float avgX(float a[],int n) { //Calculate the average (mean
     float sum=0;
     for(int i=0; i<n;i++)
         sum+=a[i];
@@ -341,7 +341,7 @@ float avgX(float a[],int n) {
     return sum/n;
 }
 
-float stdX(float a[],int n) {
+float stdX(float a[],int n) {  //Calculate the standard deviation
     float mean=avgX(a,n);
     float sum=0; //calc sum of squares
     for(int i=0; i<n;i++)
@@ -349,13 +349,13 @@ float stdX(float a[],int n) {
     return sqrt(sum/(n-1));
 }
 
-void print5(const string &content) {
+void print5(const string &content) { //Print a string with space between characters
     for( int i=0; i<content.size(); i++)
     cout<<content[i]<<' ';
     cout<<endl;
 }
 
-void read(const char fname[],string &content){
+void read(const char fname[],string &content){ //Read characters from input and store into a string
     char c;
     string s;
     cin>>s; //"Input answers"
@@ -365,7 +365,7 @@ void read(const char fname[],string &content){
         content += c;
     }
 }
-
+//Compare two strings and return how many characters matched
 int  compare(const string &key,const string &answers,string &testOut) {
     int pRight=0;
     testOut="";
@@ -385,15 +385,15 @@ void fillAry(int a[],int n) {
         cin>>a[i];  //input values into array
     }
 }
-
+//Linear search for a value in an array
 bool linSrch(int a[],int n,int val,int &index) {
     for (int i=0;i<n;i++){
         if(a[i]==val) {
-            index=i;
+            index=i; //Found value
             return true;
         }
     }
-    return false;
+    return false; //Value not found
 }
 
 void prntAry(int a[],int n,int perLine) {  //Display the array contents
