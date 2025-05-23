@@ -47,8 +47,12 @@ float stdX(float [],int);//Calculate the standard deviation
 void print5(const string &);
 void read(const char [],string &);
 int  compare(const string &,const string &,string &);
-void fillAry6(int [],int);
+void fillAry(int [],int);
 bool linSrch(int [],int,int,int&);
+void prntAry(int [],int,int);
+void selSrt(int [],int);
+bool binSrch(int [],int,int,int&);
+void bublSrt(int [],int);
 //Execution Begins Here!
 int main(int argc, char** argv) {
     //Set a Random number seed here.
@@ -196,7 +200,7 @@ void problem6(){
     
     //Initialize or input i.e. set variable values
     val=50;
-    fillAry6(array,SIZE);
+    fillAry(array,SIZE);
     
     //Display the outputs
     //prntAry(array,SIZE,10);
@@ -205,11 +209,50 @@ void problem6(){
 }
 
 void problem7(){
+    //Set the random number seed
+    srand(static_cast<unsigned int>(time(0)));
     
+    //Declare Variables
+    const int SIZE=100;
+    int array[SIZE];
+    int indx,val;
+    
+    //Initialize or input i.e. set variable values
+    fillAry(array,SIZE);
+
+    //Sorted List
+    selSrt(array,SIZE);
+    
+    //Display the outputs
+    prntAry(array,SIZE,10);
+    cout<<"Input the value to find in the array"<<endl;
+    cin>>val;
+    if(binSrch(array,SIZE,val,indx))
+        cout<<val<<" was found at indx = "<<indx<<endl;
 }
 
 void problem8(){
+    //Set the random number seed
+    srand(static_cast<unsigned int>(time(0)));
     
+    //Declare Variables
+    const int SIZE=100;
+    int array[SIZE];
+    int indx,val;
+    
+    //Initialize or input i.e. set variable values
+    fillAry(array,SIZE);
+
+    //Sorted List
+    bublSrt(array,SIZE);
+    
+    //Display the outputs
+    prntAry(array,SIZE,10);
+    cout<<"Input the value to find in the array"<<endl;
+    cin>>val;
+    if(binSrch(array,SIZE,val,indx))
+        cout<<val<<" was found at indx = "<<indx<<endl;
+
 }
 
 void fillTbl1(int table[][COLS],int rows){
@@ -337,7 +380,7 @@ int  compare(const string &key,const string &answers,string &testOut) {
     return pRight;
 }
 
-void fillAry6(int a[],int n) {
+void fillAry(int a[],int n) {
     for (int i=0;i<n;i++){
         cin>>a[i];  //input values into array
     }
@@ -353,3 +396,59 @@ bool linSrch(int a[],int n,int val,int &index) {
     return false;
 }
 
+void prntAry(int a[],int n,int perLine) {  //Display the array contents
+    for(int i=0;i<n;i++){
+        cout<<a[i]<<" ";
+        if(i%perLine==(perLine-1))cout<<endl;
+    }
+    cout<<endl;
+} 
+
+void selSrt(int a[],int n){
+    for(int i=0;i<n-1;i++) { //Loop to find the index of the smallest element
+        int minIndx=i;
+        for(int j=i+1;j<n;j++){ //finding the highest one 
+            if( a[j]<a[minIndx]){ //comparing
+                minIndx=j;
+            }
+        }
+        //swap at the end found minimum with the element at index i
+        int temp=a[i];
+        a[i]=a[minIndx];
+        a[minIndx]=temp;
+    }
+}
+
+
+bool binSrch(int a[],int n,int val,int &index) {
+    int high=n-1,low=0;
+    do{
+        int middle=(high+low)/2;  //Find the midpoint of current range
+        if(val==a[middle]){
+            index=middle;  //Value found at midpoint
+            return true;
+        }else if(val<a[middle]){   //finding value less than half
+            high=middle-1;    //Search the left half
+        }else{
+            low=middle+1;     //Search the right half
+        }
+    }while(low<=high);  //Continue until search range
+    return false;       //Value not found
+}
+
+void bublSrt(int a[],int n){  //Sort array using bubble sort
+    bool swap;
+    do {
+        swap=false;  //Flag to detect if any swaps occur
+        for(int i=0;i<n-1;i++){
+            if(a[i]>a[i+1]){
+                //Swap adjacent elements if they are in the wrong order
+                int temp=a[i];
+                a[i]=a[i+1];
+                a[i+1]=temp;
+                swap=true;  //Set flag to true since a swap occurred
+            }
+        }
+        n--;  //Reduce the range
+    }while(swap); //Repeat until no swaps occur
+}
